@@ -331,3 +331,198 @@ kbd {
 }
 
 .contact-grid a span:last-child { color: var(--muted); }
+
+
+
+/* Mini-map -------------------------------------------------------------- */
+#minimap {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 160px;
+  height: 160px;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.5));
+}
+
+/* Photo mode banner ----------------------------------------------------- */
+#photo-banner {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 8px 14px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Photo mode hides everything else in the HUD */
+#hud.photo #zone,
+#hud.photo #minimap,
+#hud.photo #crosshair,
+#hud.photo #prompt,
+#hud.photo #hint-bar { display: none; }
+
+/* Pause card extras ----------------------------------------------------- */
+.pause-card {
+  max-width: 520px;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+  margin: 22px 0 28px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.setting-label {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #d6d2c5;
+}
+
+.toggle {
+  width: 64px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.toggle.on {
+  background: linear-gradient(135deg, var(--accent), #ffb37a);
+  color: #1a1408;
+  border-color: transparent;
+}
+
+#time-slider {
+  flex: 1;
+  max-width: 220px;
+  height: 4px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  outline: none;
+}
+
+#time-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #1a1408;
+  cursor: pointer;
+}
+
+#time-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #1a1408;
+  cursor: pointer;
+}
+
+/* Touch controls -------------------------------------------------------- */
+#touch {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+#touch-stick {
+  position: absolute;
+  bottom: 32px;
+  left: 32px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.32);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+/* JS animates `transform: translate(x, y)` on the knob; the negative
+   margins below center it inside the stick when transform is (0, 0). */
+#touch-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  margin-top: -28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.32);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  transform: translate(0, 0);
+  pointer-events: none;
+}
+
+#touch-buttons {
+  position: absolute;
+  bottom: 36px;
+  right: 32px;
+  display: flex;
+  gap: 14px;
+  pointer-events: auto;
+}
+
+.touch-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.32);
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.touch-btn.primary-btn {
+  background: linear-gradient(135deg, var(--accent), #ffb37a);
+  color: #1a1408;
+  border-color: transparent;
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+.touch-btn:active { transform: scale(0.94); }
+
+/* Hide hint bar / kbd hints on touch devices to save room */
+@media (hover: none) and (pointer: coarse) {
+  #hint-bar { display: none; }
+  .hints { display: none; }
+}
