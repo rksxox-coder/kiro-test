@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0d1a" />
+  <title>Open World - 3D Portfolio</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- Loader / start screen -->
+  <div id="loader" class="overlay">
+    <div class="card">
+      <p class="eyebrow">Welcome to my world</p>
+      <h1 class="title">YOUR NAME</h1>
+      <p class="tagline">An open world 3D portfolio</p>
+      <button id="start-btn" class="primary">Enter the World</button>
+      <ul class="hints">
+        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</li>
+        <li><kbd>Mouse</kbd> Look</li>
+        <li><kbd>Shift</kbd> Sprint</li>
+        <li><kbd>Space</kbd> Jump</li>
+        <li><kbd>E</kbd> Interact</li>
+        <li><kbd>P</kbd> Photo Mode</li>
+        <li><kbd>Esc</kbd> Pause</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Pause overlay (desktop) -->
+  <div id="pause" class="overlay hidden">
+    <div class="card pause-card">
+      <p class="eyebrow">Paused</p>
+      <h2>Take a breath.</h2>
+
+      <div class="settings">
+        <div class="setting-row">
+          <span class="setting-label">Ambient audio</span>
+          <button id="audio-toggle" class="toggle">
+            <span id="audio-state">off</span>
+          </button>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Time of day &middot; <span id="time-label">Day</span></span>
+          <input id="time-slider" type="range" min="0" max="999" step="1" value="180" />
+        </div>
+      </div>
+
+      <button id="resume-btn" class="primary">Resume</button>
+      <p class="muted">or click anywhere</p>
+    </div>
+  </div>
+
+  <!-- In-game HUD -->
+  <div id="hud" class="hidden">
+    <div id="zone">Plaza</div>
+    <canvas id="minimap" width="160" height="160"></canvas>
+    <div id="crosshair"></div>
+    <div id="prompt" class="hidden">Press <kbd>E</kbd> &middot; <span id="prompt-label"></span></div>
+    <div id="hint-bar">WASD move &middot; Shift sprint &middot; Space jump &middot; E interact &middot; P photo &middot; Esc pause</div>
+    <div id="photo-banner" class="hidden">Photo Mode &middot; <kbd>P</kbd> to exit</div>
+  </div>
+
+  <!-- Touch controls (visible on touch devices) -->
+  <div id="touch" class="hidden">
+    <div id="touch-stick">
+      <div id="touch-knob"></div>
+    </div>
+    <div id="touch-buttons">
+      <button id="touch-jump" class="touch-btn">JUMP</button>
+      <button id="touch-e" class="touch-btn primary-btn">E</button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="overlay hidden">
+    <div class="modal">
+      <button id="modal-close" aria-label="Close">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
